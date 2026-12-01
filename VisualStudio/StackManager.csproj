@@ -31,9 +31,9 @@
 			<HintPath>$(TLDPath)\Mods\ModSettings.dll</HintPath>
 			<Private>false</Private>
 		</Reference>
-		<!--ComplexLogger is a compile and runtime dependency. Adjust this path if yours is at Mods\ComplexLogger.dll instead.-->
+		<!--ComplexLogger is a compile and runtime dependency. It lives in the Mods root.-->
 		<Reference Include="ComplexLogger">
-			<HintPath>$(TLDPath)\Mods\ComplexLogger\ComplexLogger.dll</HintPath>
+			<HintPath>$(TLDPath)\Mods\ComplexLogger.dll</HintPath>
 			<Private>false</Private>
 		</Reference>
 	</ItemGroup>
