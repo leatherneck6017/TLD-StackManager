@@ -5,14 +5,18 @@
 	*/
 	[HarmonyPatch(typeof(PlayerManager))]
 	[HarmonyPatch(nameof(PlayerManager.TryAddToExistingStackable))]
-	[HarmonyPatch([typeof(GearItem), typeof(float), typeof(int), typeof(GearItem)], [ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Ref])]
+	[HarmonyPatch([typeof(GearItem), typeof(float), typeof(int), typeof(GearItem)], [ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out])]
 	public class PlayerManager_TryAddToExistingStackable
 	{
-		public static bool Prefix(ref GearItem gearToAdd, float normalizedCondition, int numUnits, ref GearItem existingGearItem)
+		public static bool Prefix(ref GearItem gearToAdd, float normalizedCondition, int numUnits, out GearItem existingGearItem)
 		{
+			existingGearItem = null!;
 			if (GameManager.IsMainMenuActive()) return true;
 			if (gearToAdd.gameObject.GetComponent<StackableItem>() != null) return true;
-			return StackingUtilities.Do(gearToAdd, normalizedCondition, numUnits, ref existingGearItem);
+			GearItem? existing = existingGearItem;
+			bool result = StackingUtilities.Do(gearToAdd, normalizedCondition, numUnits, ref existing);
+			existingGearItem = existing!;
+			return result;
 		}
 	}
 }

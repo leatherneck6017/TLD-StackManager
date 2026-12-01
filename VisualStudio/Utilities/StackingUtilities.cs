@@ -47,7 +47,7 @@
 		[Obsolete("Use StackingUtilities.SetNormalizedCondition instead")]
 		public static float MaybeSetCondition(GearItem gi)
 		{
-			return gi.m_GearItemData.MaxHP
+			return gi.GearItemData.MaxHP
 						* ((gi.m_StackableItem.IsAStackOfItems) ? gi.m_StackableItem.StackMultiplier : 1);
 		}
 
@@ -73,10 +73,10 @@
 			if (Main.Config.Advanced.Contains(gearToAdd.name))
 			{
 				
-				targetStack.CurrentHP = targetStack.m_GearItemData.MaxHP;
+				targetStack.CurrentHP = targetStack.GearItemData.MaxHP;
 			}
 
-			targetStack.CurrentHP = Mathf.Clamp(TargetCondition * targetStack.m_GearItemData.MaxHP, 0, targetStack.m_GearItemData.MaxHP);
+			targetStack.CurrentHP = Mathf.Clamp(TargetCondition * targetStack.GearItemData.MaxHP, 0, targetStack.GearItemData.MaxHP);
 			targetStack.m_StackableItem.m_Units += units;
 			if (targetStack.m_StackableItem.m_ShareStackWithGear == null)
 			{
@@ -129,7 +129,7 @@
 
 			if (targetStack.m_StackableItem != null)
 			{
-				if (Settings.Instance.UseMaxHP) normalizedCondition = targetStack.m_GearItemData.MaxHP;
+				if (Settings.Instance.UseMaxHP) normalizedCondition = targetStack.GearItemData.MaxHP;
 
 				MergeIntoStack(targetStack, gearToAdd, numUnits);
 
@@ -202,7 +202,7 @@
 
 			if (targetStack.m_StackableItem != null)
 			{
-				if (Settings.Instance.UseMaxHP) normalizedCondition = targetStack.m_GearItemData.MaxHP;
+				if (Settings.Instance.UseMaxHP) normalizedCondition = targetStack.GearItemData.MaxHP;
 
 				MergeIntoStack(targetStack, gearToAdd, numUnits);
 				existingGearItem = targetStack;
