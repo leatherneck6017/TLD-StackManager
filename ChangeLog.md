@@ -1,5 +1,5 @@
 # Stack Manager v1.0.7
-Rebuilt against The Long Dark 2.60 and MelonLoader 0.7.2. There's no gameplay change in this one. leatherneck6017 is maintaining it while Arkhorse is away.
+Rebuilt against The Long Dark 2.60 and MelonLoader 0.7.2. There's no gameplay change in this one. leatherneck6017 is maintaining it while The Illusion is away.
 
 # Stack Manager v1.0.0
 This is the initial release. Contains the same functionality of the [Better Stacking](<https://github.com/ds5678/Better-Stacking>) mod by ds5678 as well as new functionality.
