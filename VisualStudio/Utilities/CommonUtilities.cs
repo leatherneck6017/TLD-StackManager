@@ -10,7 +10,7 @@ namespace StackManager.Utilities
 		/// <param name="name">The name of the thing to normalize</param>
 		/// <returns>Normalized name without <c>(Clone)</c> or any numbers appended</returns>
 		[return: NotNullIfNotNull(nameof(name))]
-		public static string? NormalizeName(string name)
+		public static string NormalizeName(string name)
 		{
 			string name0 = Regex.Replace(name, @"(?:\(\d{0,}\))", string.Empty);
 			string name1 = Regex.Replace(name0, @"(?:\s\d{0,})", string.Empty);
@@ -41,7 +41,7 @@ namespace StackManager.Utilities
 		/// </summary>
 		/// <param name="gi"></param>
 		/// <returns></returns>
-		public static string? GetGearItemPDID(GearItem gi)
+		public static string GetGearItemPDID(GearItem gi)
 		{
 			return gi.GetComponent<ObjectGuid>().PDID;
 		}

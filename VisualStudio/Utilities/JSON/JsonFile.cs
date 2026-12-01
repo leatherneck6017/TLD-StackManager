@@ -36,7 +36,7 @@ namespace StackManager.Utilities.JSON
         /// <param name="Tinput">An instance of <typeparamref name="T"/> with the data you want to save</param>
         /// <param name="options">OPTIONAL: Options to use when saving the file. You MUST use the same options to load the file</param>
         /// <exception cref="BadMemeException"></exception>
-        public static void Save<T>(string configFileName, T Tinput, JsonSerializerOptions? options = null)
+        public static void Save<T>(string configFileName, T Tinput, JsonSerializerOptions options = null)
         {
             try
             {
@@ -60,7 +60,7 @@ namespace StackManager.Utilities.JSON
         /// <param name="options">OPTIONAL: Options to use when saving the file. You MUST use the same options to save the file</param>
         /// <returns>An instance of <typeparamref name="T"/> with the data desearalized from the JSON file</returns>
         /// <exception cref="BadMemeException"></exception>
-        public static T? Load<T>(string configFileName, bool createFile = false, JsonSerializerOptions? options = null)
+        public static T Load<T>(string configFileName, bool createFile = false, JsonSerializerOptions options = null)
         {
             if (!File.Exists(configFileName))
             {
@@ -98,7 +98,7 @@ namespace StackManager.Utilities.JSON
         /// <param name="options">OPTIONAL: Options to use when saving the file. You MUST use the same options to save the file</param>
         /// <returns>An instance of <typeparamref name="T"/> with the data desearalized from the JSON file</returns>
         /// <exception cref="BadMemeException"></exception>
-        public static async Task<T?> LoadAsync<T>(string configFileName, bool createFile = false, JsonSerializerOptions? options = null)
+        public static async Task<T> LoadAsync<T>(string configFileName, bool createFile = false, JsonSerializerOptions options = null)
         {
             if (!File.Exists(configFileName))
             {
@@ -133,7 +133,7 @@ namespace StackManager.Utilities.JSON
         /// <param name="Tinput">An instance of <typeparamref name="T"/> with the data you want to save</param>
         /// <param name="options">OPTIONAL: Options to use when saving the file. You MUST use the same options to load the file</param>
         /// <exception cref="BadMemeException"></exception>
-        public static async Task SaveAsync<T>(string configFileName, T Tinput, JsonSerializerOptions? options = null)
+        public static async Task SaveAsync<T>(string configFileName, T Tinput, JsonSerializerOptions options = null)
         {
             try
             {

@@ -7,7 +7,7 @@
 		internal static void ResetPostfixParams() { }
 
 		[Obsolete]
-		public static bool SetPostFix(GearItem? PostfixStack, GearItem? PostfixGearToAdd, float PostfixCondition, float PostfixConstraint, bool reset)
+		public static bool SetPostFix(GearItem PostfixStack, GearItem PostfixGearToAdd, float PostfixCondition, float PostfixConstraint, bool reset)
 		{
 			Main.PostfixTrack.PostFixTrack = !reset;
 
@@ -84,7 +84,7 @@
 			}
 		}
 
-		public static bool CanBeMerged(GearItem? target, GearItem? item)
+		public static bool CanBeMerged(GearItem target, GearItem item)
 		{
 			return target != null && item != null;
 		}
@@ -94,15 +94,15 @@
 			return gearItem == null || !(Main.Config.STACK_MERGE.Contains(gearItem.name));
 		}
 
-		public static bool CanOperate(GearItem? gi, float condition)
+		public static bool CanOperate(GearItem gi, float condition)
 		{
 			return !(gi == null) && condition > 0 && !(UseDefaultStacking(gi));
 		}
 
 		public static bool Do(GearItem gearToAdd, float normalizedCondition, int numUnits)
 		{
-			//GearItem? targetStack = null;
-			GearItem? targetStack = StackableItem.GetClosestMatchStackable(GameManager.GetInventoryComponent().m_Items, gearToAdd, normalizedCondition);
+			//GearItem targetStack = null;
+			GearItem targetStack = StackableItem.GetClosestMatchStackable(GameManager.GetInventoryComponent().m_Items, gearToAdd, normalizedCondition);
 
 			//if (ComplexLogger.Main.CurrentLevel.HasFlag(FlaggedLoggingLevel.Debug)) LogEverthing(gearToAdd, targetStack, normalizedCondition, numUnits);
 			if (!CanOperate(gearToAdd, normalizedCondition)) return true;
@@ -148,7 +148,7 @@
 		/// <param name="numUnits"></param>
 		/// <param name="existingGearItem"></param>
 		/// <returns></returns>
-		public static bool Do(GearItem gearToAdd, float normalizedCondition, int numUnits, ref GearItem? existingGearItem)
+		public static bool Do(GearItem gearToAdd, float normalizedCondition, int numUnits, ref GearItem existingGearItem)
 		{
 			if (gearToAdd == null) return true;
 			if (!CanOperate(gearToAdd, normalizedCondition)) return true;
@@ -162,8 +162,8 @@
 			Main.Logger.Log($"Was not able to stack item {gearToAdd.DisplayName}", FlaggedLoggingLevel.Debug);
 
 			/*
-			//GearItem? targetStack = null;
-			GearItem? targetStack = StackableItem.GetClosestMatchStackable(GameManager.GetInventoryComponent().m_Items, gearToAdd, normalizedCondition);
+			//GearItem targetStack = null;
+			GearItem targetStack = StackableItem.GetClosestMatchStackable(GameManager.GetInventoryComponent().m_Items, gearToAdd, normalizedCondition);
 
 			if (targetStack == null)
 			{
@@ -214,7 +214,7 @@
 			return true;
 		}
 
-		public static void LogEverthing(GearItem? gearToAdd, GearItem? targetStack, float normalizedCondition, int units)
+		public static void LogEverthing(GearItem gearToAdd, GearItem targetStack, float normalizedCondition, int units)
 		{
 			System.Text.StringBuilder sb = new();
 
@@ -238,8 +238,8 @@
 			}
 
 			float difference = 0f;
-			object? gearToAddUID = null;
-			object? targetStackUID = null;
+			object gearToAddUID = null;
+			object targetStackUID = null;
 			string gearToAddName = string.Empty;
 			string targetStackName = string.Empty;
 

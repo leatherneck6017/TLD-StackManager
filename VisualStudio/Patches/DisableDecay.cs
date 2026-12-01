@@ -48,7 +48,7 @@ namespace StackManager.Patches
 			if (Main.Config == null) return;
 
 			string name = CommonUtilities.NormalizeName(__instance.name);
-			StackableItem? item = __instance.gameObject.GetComponent<StackableItem>();
+			StackableItem item = __instance.gameObject.GetComponent<StackableItem>();
 
 	  //      if (!Settings.Instance.AddStack)
 	  //      {

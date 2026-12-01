@@ -13,7 +13,7 @@
 			existingGearItem = null!;
 			if (GameManager.IsMainMenuActive()) return true;
 			if (gearToAdd.gameObject.GetComponent<StackableItem>() != null) return true;
-			GearItem? existing = existingGearItem;
+			GearItem existing = existingGearItem;
 			bool result = StackingUtilities.Do(gearToAdd, normalizedCondition, numUnits, ref existing);
 			existingGearItem = existing!;
 			return result;

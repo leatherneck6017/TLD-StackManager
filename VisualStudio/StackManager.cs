@@ -104,8 +104,8 @@ namespace StackManager
 			/// <value></value>
 			public static bool PostFixTrack { get; set; }				= false;
 			public static float PostfixCondition { get; set; }			= 0;
-			public static GearItem? PostfixStack { get; set; }			= null;
-			public static GearItem? PostfixGearToAdd { get; set; }		= null;
+			public static GearItem PostfixStack { get; set; }			= null;
+			public static GearItem PostfixGearToAdd { get; set; }		= null;
 			public static float PostfixConstraint { get; set; }			= 0;
 		}
 	}
